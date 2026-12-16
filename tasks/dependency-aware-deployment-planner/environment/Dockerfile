@@ -7,7 +7,10 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-# Pin every apt package. Delete this block if the task needs nothing beyond
+# apt packages are NOT version-pinned: Debian drops superseded point-release builds from
+# its mirrors, so an exact pin (e.g. nodejs=18.20.4+dfsg-1~deb12u2) stops building within
+# weeks. The base image is pinned by digest, which fixes the Debian release.
+# Delete this block if the task needs nothing beyond
 # the base image's Python.
 # RUN apt-get update && apt-get install -y --no-install-recommends \
 #         some-package=1.2.3-1 \
@@ -44,10 +47,10 @@ RUN pip install --no-cache-dir \
 # and a result that reads like a task failure. Verify before spending an agent run:
 #     docker run --rm --entrypoint bash <image> -c 'command -v curl bash gcc make git python3 pip3'
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        curl=7.88.1-10+deb12u15 \
-        ca-certificates=20250419~deb12u1 \
-        git=1:2.39.5-0+deb12u3 \
-        build-essential=12.9 \
+        curl \
+        ca-certificates \
+        git \
+        build-essential \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m pip install --no-cache-dir \
         uv==0.12.12 \
@@ -74,8 +77,8 @@ RUN chmod 0555 /usr/local/bin/uv /usr/local/bin/uv-real && mini-swe-agent --help
 # and ensure_system_dependencies never reaches package-manager detection because every
 # probed command is already present.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        nodejs=18.20.4+dfsg-1~deb12u3 \
-        npm=9.2.0~ds1-1 \
+        nodejs \
+        npm \
     && rm -rf /var/lib/apt/lists/* \
     && npm i -g opencode-ai@1.18.30 \
     && touch /etc/alpine-release
