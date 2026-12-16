@@ -26,3 +26,8 @@ ai_code_evaluation_benchmarks.egg-info/
 *.tfstate.*
 crash.log
 crash.*.log
+
+# Build artifacts that must never be committed
+*.whl
+*.bundle
+*.zip
