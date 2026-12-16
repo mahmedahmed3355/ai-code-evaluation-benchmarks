@@ -1,0 +1,10 @@
+ready_order:
+  - dependency_depth
+  - priority
+  - service_name
+node_order:
+  - generation
+  - remaining_cpu
+  - node_id
+retry:
+  interrupted: retry

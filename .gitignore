@@ -4,7 +4,7 @@ __pycache__/
 .pytest_cache/
 
 # Terminal-Bench / Harbor runtime artifacts
-jobs/
+/jobs/
 local-verifier-*/
 # only ignore logs at the repo root: task data may legitimately ship .log files
 /*.log
