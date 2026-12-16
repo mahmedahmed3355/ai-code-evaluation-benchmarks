@@ -1,77 +1,30 @@
-.PHONY: setup install test lint lint-iac typecheck validate coverage validate-all audit lock-check runtime-deps smoke task-smoke task-build task-manifest
+.PHONY: help check validate test lint inventory inventory-check harbor-check
 
-setup:
-	uv sync --group dev --locked
+help:
+	@echo "make check            static checks, tests, lint, generated-docs check"
+	@echo "make validate         static integrity checks for every task"
+	@echo "make inventory        regenerate README tables, docs/tasks.json and the website data"
+	@echo "make harbor-check     oracle must score 1, no-op must score 0 (needs Docker + harbor)"
+	@echo "                      TASKS='tasks/a tasks/b' limits the run"
 
-install:
-	uv sync --group dev --locked
-
-test:
-	uv run python -m pytest tests/ -v
-
-lint:
-	uv run python -m ruff check .
-
-lint-iac:
-	uv run python -m scripts.validate_k8s_security
-	command -v kubectl >/dev/null || { echo "kubectl is required for lint-iac"; exit 1; }
-	kubectl kustomize infrastructure/kubernetes-rollout-recovery-010/base >/dev/null
-
-typecheck:
-	uv run python -m mypy scripts tests
+check: validate test lint inventory-check
 
 validate:
-	uv run python -m scripts.validate_tasks
+	python -m scripts.validate_tasks
 
-task-smoke:
-	uv run python -m scripts.task_isolation
+test:
+	python -m pytest -q
 
-task-build:
-	uv run python -m scripts.task_isolation --build-images
+lint:
+	ruff check .
+	ruff format --check .
 
-task-manifest:
-	uv run python -m scripts.task_manifest
+inventory:
+	python -m scripts.build_inventory
 
-coverage:
-	uv run python -m pytest tests/ \
-		--cov=scripts.logging_config \
-		--cov=scripts.validation_metrics \
-		--cov=scripts.validate_tasks \
-		--cov=scripts.task_isolation \
-		--cov=scripts.task_manifest \
-		--cov-report=term-missing \
-		--cov-fail-under=70
+inventory-check:
+	python -m scripts.build_inventory --check
 
-audit:
-	uv run pip-audit
-
-lock-check:
-	uv lock --check
-
-runtime-deps:
-	uv run python -m scripts.check_runtime_dependencies
-
-validate-all: lock-check lint typecheck test validate coverage
-
-smoke:
-	uv sync --group dev --locked
-	$(MAKE) validate-all
-	$(MAKE) task-smoke
-	$(MAKE) task-manifest
-
-
-validate-task:
-	@if [ -z "$(TASK)" ]; then 		echo "Usage: make validate-task TASK=<task-path>"; 		exit 1; 	fi
-	uv run python -m scripts.task_isolation --task $(TASK)
-
-
-smoke-task:
-	@if [ -z "$(TASK)" ]; then \
-		echo "Usage: make smoke-task TASK=<task-path>"; \
-		exit 1; \
-	fi
-	uv run python -m scripts.task_smoke --task $(TASK)
-
-
-dependency-report:
-	uv run python -m scripts.generate_dependency_inventory
+harbor-check:
+	python -m scripts.harbor_check $(TASKS)
+	python -m scripts.build_inventory

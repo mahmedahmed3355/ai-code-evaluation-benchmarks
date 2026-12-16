@@ -6,7 +6,8 @@ __pycache__/
 # Terminal-Bench / Harbor runtime artifacts
 jobs/
 local-verifier-*/
-*.log
+# only ignore logs at the repo root: task data may legitimately ship .log files
+/*.log
 
 # OS / editor
 .DS_Store

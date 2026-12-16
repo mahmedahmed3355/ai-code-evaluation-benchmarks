@@ -1,0 +1,6 @@
+# Release build history (most recent last). Work units come from the execution plan.
+2026-09-02T10:14:07Z build=release-1841 profile=release strategy=blocked block=256 chunk=4096 vector=4 fast_path=1 total_work_units=273 budget=500000 status=PASS
+2026-09-09T09:52:31Z build=release-1857 profile=release strategy=blocked block=256 chunk=4096 vector=4 fast_path=1 total_work_units=273 budget=500000 status=PASS
+2026-09-16T11:03:48Z commit="config: honor local.override after release.profile" label=legacy-local
+2026-09-16T11:21:12Z build=release-1872 profile=local strategy=scalar block=64 chunk=256 vector=1 fast_path=0 total_work_units=4311810048 budget=500000 status=FAIL reason=aggregate_budget_exceeded
+2026-09-23T08:40:55Z build=release-1889 profile=local strategy=scalar block=64 chunk=256 vector=1 fast_path=0 total_work_units=4311810048 budget=500000 status=FAIL reason=aggregate_budget_exceeded
