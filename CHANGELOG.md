@@ -51,4 +51,6 @@ reasons unrelated to the agent's work.
 - Two systemd tasks moved to `quarantine/`.
 - 88 MB stress fixture stored compressed (400 KB) and pinned by hash; the duplicate copy removed.
 - Repository tooling reduced to `validate_tasks.py`, `build_inventory.py` and `harbor_check.py`; unrelated Terraform, Kubernetes manifests, observability and dependency-report tooling removed.
+- README rewritten to present the repository as an independently maintained engineering benchmark, with explicit verification scope and current limitations.
+- Portfolio page wording aligned with the project author and technical scope; removed model-specific metadata from the page.
 - New README and website generated from `task.toml`.
