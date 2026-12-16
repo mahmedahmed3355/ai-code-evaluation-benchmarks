@@ -44,4 +44,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: verification
-          path: results/verification.json
+          path: |
+            results/verification.json
+            jobs/

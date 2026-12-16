@@ -1,0 +1,18 @@
+# Build-context exclusions. This file sits at the context root (environment/) — a
+# .dockerignore anywhere else is ignored by docker.
+#
+# Local Python tooling drops artefacts inside environment/mcp/ whenever it runs there:
+# `uv run` finds mcp/pyproject.toml and builds a ~39 MB .venv next to it, plus uv.lock
+# and .ruff_cache. None of it belongs in a task image, and a wildcard COPY would ship
+# all of it. The Dockerfile also copies explicit paths; this is the second line of
+# defence, and the one that survives someone editing the Dockerfile.
+**/.venv/
+**/.ruff_cache/
+**/.pytest_cache/
+**/.mypy_cache/
+**/uv.lock
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/
+**/dist/
+**/build/
